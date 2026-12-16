@@ -6,11 +6,11 @@
   <title>Forest Funk — A display typeface by Samantha Beauregard</title>
   <meta name="description" content="Forest Funk is an organic, liquid, retro display typeface designed by Samantha Beauregard.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/ForestFunk.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="assets/fonts/ForestFunk.woff?v=2" as="font" type="font/woff" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 
@@ -22,9 +22,10 @@
     <a href="#top" class="nav-logo ff">Forest Funk</a>
     <nav class="nav-links" aria-label="Main">
       <a href="#alphabet"><span class="mono">01</span> Alphabet</a>
-      <a href="#action"><span class="mono">02</span> In Action</a>
-      <a href="#playground"><span class="mono">03</span> Playground</a>
-      <a href="#about"><span class="mono">04</span> About</a>
+      <a href="#punctuation"><span class="mono">02</span> Punctuation</a>
+      <a href="#action"><span class="mono">03</span> In Action</a>
+      <a href="#playground"><span class="mono">04</span> Playground</a>
+      <a href="#about"><span class="mono">05</span> About</a>
     </nav>
     <a href="#playground" class="nav-cta">Try it</a>
   </header>
@@ -39,7 +40,7 @@
 
       <div class="hero-meta mono">
         <span>A display typeface</span>
-        <span>Vol. 01 / 52 glyphs</span>
+        <span>Vol. 01 / 85 glyphs</span>
         <span>Designed by Samantha Beauregard</span>
       </div>
 
@@ -106,10 +107,58 @@
       </div>
     </section>
 
+    <!-- ============ 2. PUNCTUATION ============ -->
+    <section class="section punctuation" id="punctuation">
+      <div class="section-head">
+        <span class="mono label">02 — Numbers &amp; Punctuation</span>
+        <h2 class="section-title ff split">Punctuation</h2>
+        <p class="section-lede">Ten figures, fifteen punctuation marks and eight symbols, drawn to match the alphabet. Hover to wiggle, click to inspect.</p>
+      </div>
+
+      <div class="alpha-layout">
+        <div class="punct-groups">
+          <div class="punct-group">
+            <h3 class="mono group-label">Figures <span>0–9</span></h3>
+            <div class="alpha-grid punct-grid" data-glyphs="0123456789"></div>
+          </div>
+          <div class="punct-group">
+            <h3 class="mono group-label">Punctuation <span>15</span></h3>
+            <div class="alpha-grid punct-grid" data-glyphs="“”:;,.«»-_?!/()"></div>
+          </div>
+          <div class="punct-group">
+            <h3 class="mono group-label">Symbols &amp; currency <span>8</span></h3>
+            <div class="alpha-grid punct-grid" data-glyphs="=&amp;+%@$€¥"></div>
+          </div>
+        </div>
+
+        <aside class="inspector" aria-live="polite">
+          <div class="inspector-stage">
+            <span class="inspector-glyph ff" id="pinsp-glyph">&amp;</span>
+            <span class="metric metric-cap" aria-hidden="true"></span>
+            <span class="metric metric-x" aria-hidden="true"></span>
+            <span class="metric metric-base" aria-hidden="true"></span>
+          </div>
+          <div class="inspector-info">
+            <div><span class="mono k">Glyph</span><span class="v" id="pinsp-name">Ampersand</span></div>
+            <div><span class="mono k">Unicode</span><span class="v mono" id="pinsp-code">U+0026</span></div>
+            <div><span class="mono k">Spacing</span><span class="v ff big" id="pinsp-pair">n&amp;n</span></div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Original specimen sheet, displayed exactly as exported from Illustrator -->
+      <figure class="sheet" data-reveal>
+        <div class="sheet-frame">
+          <img src="assets/forest-funk-punctuation-sheet.svg" alt="Forest Funk specimen sheet: figures 0 to 9, punctuation marks and currency symbols" loading="lazy" width="1920" height="1080">
+        </div>
+        <figcaption class="mono"><span>Original specimen sheet</span><span>Vector artwork, shown unaltered</span></figcaption>
+      </figure>
+    </section>
+
     <!-- ============ 3. TYPE IN ACTION ============ -->
     <section class="section action" id="action">
       <div class="section-head">
-        <span class="mono label">02 — Type in Action</span>
+        <span class="mono label">03 — Type in Action</span>
         <h2 class="section-title ff split">Type in Action</h2>
         <p class="section-lede">Forest Funk off the leash: posters, loops and loud headlines.</p>
       </div>
@@ -172,10 +221,10 @@
       </div>
     </section>
 
-    <!-- ============ 4. TYPE PLAYGROUND ============ -->
+    <!-- ============ 5. TYPE PLAYGROUND ============ -->
     <section class="section playground" id="playground">
       <div class="section-head">
-        <span class="mono label">03 — Type Playground</span>
+        <span class="mono label">04 — Type Playground</span>
         <h2 class="section-title ff split">Playground</h2>
         <p class="section-lede">Type anything. This tester uses the real Forest Funk font file, built directly from the original vector lettering.</p>
       </div>
@@ -228,21 +277,23 @@
               <button data-text="Groovy Moss">Groovy Moss</button>
               <button data-text="The quick brown fox jumps over the lazy dog">Pangram</button>
               <button data-text="ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz">Alphabet</button>
+              <button data-text="Wow! Is it 100% funky? Yes: (very).">Punctuation</button>
+              <button data-text="0123456789 $ € ¥ &amp; @ + = %">Figures</button>
             </div>
           </div>
         </div>
 
         <div class="pg-stage" id="pg-stage">
           <div class="pg-text ff" id="pg-text" contenteditable="true" spellcheck="false" aria-label="Type to test Forest Funk">Type something funky</div>
-          <p class="pg-note mono">Forest Funk includes A–Z and a–z. Numbers and punctuation fall back to a standard font.</p>
+          <p class="pg-note mono">Forest Funk includes A–Z, a–z, 0–9, punctuation and currency signs. Characters outside the set (such as apostrophes) fall back to a standard font.</p>
         </div>
       </div>
     </section>
 
-    <!-- ============ 5. ABOUT ============ -->
+    <!-- ============ 6. ABOUT ============ -->
     <section class="section about" id="about">
       <div class="section-head">
-        <span class="mono label">04 — About</span>
+        <span class="mono label">05 — About</span>
         <h2 class="section-title ff split">About</h2>
       </div>
 
@@ -291,7 +342,7 @@
       <dl class="specs">
         <div><dt class="mono">Family</dt><dd>Forest Funk</dd></div>
         <div><dt class="mono">Classification</dt><dd>Display, organic</dd></div>
-        <div><dt class="mono">Character set</dt><dd>A–Z, a–z (52 glyphs)</dd></div>
+        <div><dt class="mono">Character set</dt><dd>A–Z, a–z, 0–9, punctuation &amp; currency (85 glyphs)</dd></div>
         <div><dt class="mono">Best used</dt><dd>Large sizes, posters, headlines</dd></div>
         <div><dt class="mono">Designer</dt><dd>Samantha Beauregard</dd></div>
         <div><dt class="mono">Year</dt><dd>2026</dd></div>
@@ -308,6 +359,6 @@
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=2"></script>
 </body>
 </html>

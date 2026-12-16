@@ -5,8 +5,8 @@
 /* Samantha's typeface, built from her original vector lettering */
 @font-face {
   font-family: "Forest Funk";
-  src: url("assets/fonts/ForestFunk.woff") format("woff"),
-       url("assets/fonts/ForestFunk.otf") format("opentype");
+  src: url("assets/fonts/ForestFunk.woff?v=2") format("woff"),
+       url("assets/fonts/ForestFunk.otf?v=2") format("opentype");
   font-display: block;
 }
 
@@ -87,7 +87,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .nav-links a:hover::after { transform: scaleX(1); }
 .nav-cta { text-decoration: none; background: var(--ink); color: var(--paper); padding: 8px 18px; border-radius: 999px; font-size: .9rem; transition: transform .3s var(--bounce), background .3s; }
 .nav-cta:hover { background: var(--tomato); transform: rotate(-4deg) scale(1.06); }
-@media (max-width: 760px) { .nav-links { display: none; } }
+@media (max-width: 960px) { .nav-links { display: none; } }
 
 /* ---------------- HERO ---------------- */
 .hero {
@@ -247,6 +247,21 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .inspector-info > div { border-top: 0; border-bottom: 1px solid rgba(242, 235, 221, .2); padding: 10px 14px; }
 }
 @media (max-width: 520px) { .inspector { grid-template-columns: 1fr; } }
+
+/* ---------------- PUNCTUATION ---------------- */
+.punctuation { background: var(--paper-2); }
+.punctuation .section-title { font-size: clamp(40px, 14.5vw, 190px); }
+.punct-groups { display: grid; gap: clamp(28px, 3.5vw, 44px); }
+.group-label { display: flex; align-items: baseline; gap: 10px; margin: 0 0 12px; font-weight: 500; }
+.group-label span { opacity: .5; }
+.punct-grid .tile .g { padding-bottom: .12em; }
+
+.sheet { margin: clamp(50px, 7vw, 100px) 0 0; }
+.sheet-frame { background: var(--paper); border: 1.5px solid var(--ink); border-radius: 26px; overflow: hidden; padding: clamp(8px, 2vw, 28px); }
+.sheet-frame img { display: block; width: 100%; height: auto; transition: transform 1.2s var(--smooth); }
+.sheet:hover .sheet-frame img { transform: scale(1.03) rotate(-.4deg); }
+.sheet figcaption { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 20px; padding-top: 12px; }
+.sheet figcaption span + span { opacity: .6; }
 
 /* ---------------- TYPE IN ACTION ---------------- */
 .action { background: var(--ink); color: var(--paper); }

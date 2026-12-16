@@ -163,9 +163,10 @@
   });
 
   // cap-height / x-height / baseline guides in the inspector (from the font's metrics)
-  function placeMetrics() {
-    const stage = document.querySelector(".inspector-stage");
-    if (!stage) return;
+  function placeMetrics(stage, glyphEl) {
+    stage = stage || document.querySelector(".inspector-stage");
+    const inspGlyph = glyphEl || document.getElementById("insp-glyph");
+    if (!stage || !inspGlyph) return;
     const size = parseFloat(getComputedStyle(inspGlyph).fontSize);
     // offsetTop ignores the pop-in animation; ascent 900 / descent 320 at line-height 1
     // puts the baseline 0.79em below the top of the line box
@@ -188,6 +189,62 @@
       const t = tiles[Math.floor(Math.random() * tiles.length)];
       if (t) t.classList.add("hop");
     }, 1300);
+  }
+
+  /* ---------- PUNCTUATION ---------- */
+  const PUNCT_NAMES = {
+    "0": "Zero", "1": "One", "2": "Two", "3": "Three", "4": "Four", "5": "Five", "6": "Six", "7": "Seven", "8": "Eight", "9": "Nine",
+    "\u201c": "Left double quote", "\u201d": "Right double quote", ":": "Colon", ";": "Semicolon", ",": "Comma", ".": "Period",
+    "\u00ab": "Left guillemet", "\u00bb": "Right guillemet", "-": "Hyphen", "_": "Underscore", "?": "Question mark",
+    "!": "Exclamation mark", "/": "Slash", "(": "Left parenthesis", ")": "Right parenthesis",
+    "=": "Equals", "&": "Ampersand", "+": "Plus", "%": "Percent", "@": "At sign", "$": "Dollar", "\u20ac": "Euro", "\u00a5": "Yen"
+  };
+  const pGrids = [...document.querySelectorAll(".punct-grid")];
+  const pStage = document.querySelector("#punctuation .inspector-stage");
+  const pGlyph = document.getElementById("pinsp-glyph");
+  const pName = document.getElementById("pinsp-name");
+  const pCode = document.getElementById("pinsp-code");
+  const pPair = document.getElementById("pinsp-pair");
+
+  function inspectPunct(ch, tile) {
+    pGlyph.textContent = ch;
+    pGlyph.classList.remove("swap"); void pGlyph.offsetWidth; pGlyph.classList.add("swap");
+    pName.textContent = PUNCT_NAMES[ch] || ch;
+    pCode.textContent = "U+" + ch.codePointAt(0).toString(16).toUpperCase().padStart(4, "0");
+    pPair.textContent = "n" + ch + "n";
+    pGrids.forEach((g) => g.querySelectorAll(".tile.is-sel").forEach((t) => t.classList.remove("is-sel")));
+    if (tile) tile.classList.add("is-sel");
+    placeMetrics(pStage, pGlyph);
+  }
+
+  let pIndex = 0, firstTile = null;
+  pGrids.forEach((g) => {
+    [...g.dataset.glyphs].forEach((ch, i) => {
+      const t = document.createElement("button");
+      t.className = "tile";
+      t.style.setProperty("--i", i);
+      t.setAttribute("aria-label", "Inspect " + (PUNCT_NAMES[ch] || ch));
+      t.innerHTML = '<span class="idx"></span><span class="g"></span>';
+      t.querySelector(".idx").textContent = String(++pIndex).padStart(2, "0");
+      t.querySelector(".g").textContent = ch;
+      t.addEventListener("click", () => inspectPunct(ch, t));
+      t.addEventListener("animationend", (e) => { if (e.animationName === "hop") t.classList.remove("hop"); });
+      g.appendChild(t);
+      if (ch === "&") firstTile = t;
+    });
+  });
+  if (pGlyph) inspectPunct("&", firstTile);
+
+  // idle hops for the punctuation tiles too
+  let punctVisible = false;
+  if (pGrids.length) new IntersectionObserver((e) => { punctVisible = e.some((x) => x.isIntersecting); }).observe(document.getElementById("punctuation"));
+  if (!reduceMotion && pGrids.length) {
+    setInterval(() => {
+      if (!punctVisible || document.hidden) return;
+      const tiles = document.querySelectorAll(".punct-grid .tile:not(:hover)");
+      const t = tiles[Math.floor(Math.random() * tiles.length)];
+      if (t) t.classList.add("hop");
+    }, 1500);
   }
 
   /* ---------- TYPE IN ACTION: scroll-velocity marquees ---------- */
@@ -324,12 +381,14 @@
   window.addEventListener("resize", () => {
     vrows.forEach((v) => { v.half = v.track.scrollWidth / 2; });
     placeMetrics();
+    if (pGlyph) placeMetrics(pStage, pGlyph);
   });
 
   // wait for the font so measurements are correct, then start the loop
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
     vrows.forEach((v) => { v.half = v.track.scrollWidth / 2; });
     placeMetrics();
+    if (pGlyph) placeMetrics(pStage, pGlyph);
     requestAnimationFrame(loop);
   });
 })();
