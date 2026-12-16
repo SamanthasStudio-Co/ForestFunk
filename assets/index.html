@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forest Funk — A display typeface by Samantha Beauregard</title>
+  <meta name="description" content="Forest Funk is an organic, liquid, retro display typeface designed by Samantha Beauregard.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/ForestFunk.woff?v=2" as="font" type="font/woff" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"></div>
+
+  <!-- ============ NAVIGATION ============ -->
+  <header class="nav">
+    <a href="#top" class="nav-logo ff">Forest Funk</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#alphabet"><span class="mono">01</span> Alphabet</a>
+      <a href="#punctuation"><span class="mono">02</span> Punctuation</a>
+      <a href="#action"><span class="mono">03</span> In Action</a>
+      <a href="#playground"><span class="mono">04</span> Playground</a>
+      <a href="#about"><span class="mono">05</span> About</a>
+    </nav>
+    <a href="#playground" class="nav-cta">Try it</a>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ 1. HERO ============ -->
+    <section class="hero" id="hero">
+      <div class="blob blob-1" aria-hidden="true"></div>
+      <div class="blob blob-2" aria-hidden="true"></div>
+      <div class="blob blob-3" aria-hidden="true"></div>
+
+      <div class="hero-meta mono">
+        <span>A display typeface</span>
+        <span>Vol. 01 / 85 glyphs</span>
+        <span>Designed by Samantha Beauregard</span>
+      </div>
+
+      <h1 class="hero-title">
+        <span class="sr-only">Forest Funk</span>
+        <span class="hero-word ff" data-text="FOREST">FOREST</span>
+        <span class="hero-word ff" data-text="FUNK">FUNK</span>
+      </h1>
+
+      <div class="hero-foot">
+        <p class="hero-intro">
+          <!-- ✏️ EDIT: short hero introduction -->
+          A thick, liquid, slightly unruly typeface that grows like moss and moves like a bassline.
+          Every letter was drawn by hand, then refined into smooth vectors. Retro at heart, experimental by nature.
+        </p>
+        <a href="#alphabet" class="btn btn-blob">
+          <span>Explore the alphabet</span>
+          <span class="btn-arrow" aria-hidden="true">↓</span>
+        </a>
+      </div>
+      <p class="hero-hint mono" aria-hidden="true">Psst — poke the letters</p>
+    </section>
+
+    <!-- marquee band -->
+    <div class="band" aria-hidden="true">
+      <div class="band-track ff">
+        <span>Forest Funk</span><i class="dot"></i><span>organic</span><i class="dot"></i><span>liquid</span><i class="dot"></i><span>playful</span><i class="dot"></i><span>retro</span><i class="dot"></i><span>weird on purpose</span><i class="dot"></i>
+        <span>Forest Funk</span><i class="dot"></i><span>organic</span><i class="dot"></i><span>liquid</span><i class="dot"></i><span>playful</span><i class="dot"></i><span>retro</span><i class="dot"></i><span>weird on purpose</span><i class="dot"></i>
+      </div>
+    </div>
+
+    <!-- ============ 2. THE ALPHABET ============ -->
+    <section class="section alphabet" id="alphabet">
+      <div class="section-head">
+        <span class="mono label">01 — The Alphabet</span>
+        <h2 class="section-title ff split">The Alphabet</h2>
+        <p class="section-lede">Twenty-six capitals, twenty-six lowercase. Hover to wiggle, click to inspect.</p>
+      </div>
+
+      <div class="alpha-wrap">
+        <div class="alpha-controls" role="tablist" aria-label="Choose letter case">
+          <button class="chip is-active" data-case="upper" role="tab" aria-selected="true">Uppercase</button>
+          <button class="chip" data-case="lower" role="tab" aria-selected="false">Lowercase</button>
+          <button class="chip" data-case="all" role="tab" aria-selected="false">All 52</button>
+        </div>
+
+        <div class="alpha-layout">
+          <div class="alpha-grid" id="alpha-grid"></div>
+
+          <aside class="inspector" aria-live="polite">
+            <div class="inspector-stage">
+              <span class="inspector-glyph ff" id="insp-glyph">A</span>
+              <span class="metric metric-cap" aria-hidden="true"></span>
+              <span class="metric metric-x" aria-hidden="true"></span>
+              <span class="metric metric-base" aria-hidden="true"></span>
+            </div>
+            <div class="inspector-info">
+              <div><span class="mono k">Glyph</span><span class="v" id="insp-name">Capital A</span></div>
+              <div><span class="mono k">Unicode</span><span class="v mono" id="insp-code">U+0041</span></div>
+              <div><span class="mono k">Pair</span><span class="v ff big" id="insp-pair">Aa</span></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 2. PUNCTUATION ============ -->
+    <section class="section punctuation" id="punctuation">
+      <div class="section-head">
+        <span class="mono label">02 — Numbers &amp; Punctuation</span>
+        <h2 class="section-title ff split">Punctuation</h2>
+        <p class="section-lede">Ten figures, fifteen punctuation marks and eight symbols, drawn to match the alphabet. Hover to wiggle, click to inspect.</p>
+      </div>
+
+      <div class="alpha-layout">
+        <div class="punct-groups">
+          <div class="punct-group">
+            <h3 class="mono group-label">Figures <span>0–9</span></h3>
+            <div class="alpha-grid punct-grid" data-glyphs="0123456789"></div>
+          </div>
+          <div class="punct-group">
+            <h3 class="mono group-label">Punctuation <span>15</span></h3>
+            <div class="alpha-grid punct-grid" data-glyphs="“”:;,.«»-_?!/()"></div>
+          </div>
+          <div class="punct-group">
+            <h3 class="mono group-label">Symbols &amp; currency <span>8</span></h3>
+            <div class="alpha-grid punct-grid" data-glyphs="=&amp;+%@$€¥"></div>
+          </div>
+        </div>
+
+        <aside class="inspector" aria-live="polite">
+          <div class="inspector-stage">
+            <span class="inspector-glyph ff" id="pinsp-glyph">&amp;</span>
+            <span class="metric metric-cap" aria-hidden="true"></span>
+            <span class="metric metric-x" aria-hidden="true"></span>
+            <span class="metric metric-base" aria-hidden="true"></span>
+          </div>
+          <div class="inspector-info">
+            <div><span class="mono k">Glyph</span><span class="v" id="pinsp-name">Ampersand</span></div>
+            <div><span class="mono k">Unicode</span><span class="v mono" id="pinsp-code">U+0026</span></div>
+            <div><span class="mono k">Spacing</span><span class="v ff big" id="pinsp-pair">n&amp;n</span></div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Original specimen sheet, displayed exactly as exported from Illustrator -->
+      <figure class="sheet" data-reveal>
+        <div class="sheet-frame">
+          <img src="assets/forest-funk-punctuation-sheet.svg" alt="Forest Funk specimen sheet: figures 0 to 9, punctuation marks and currency symbols" loading="lazy" width="1920" height="1080">
+        </div>
+        <figcaption class="mono"><span>Original specimen sheet</span><span>Vector artwork, shown unaltered</span></figcaption>
+      </figure>
+    </section>
+
+    <!-- ============ 3. TYPE IN ACTION ============ -->
+    <section class="section action" id="action">
+      <div class="section-head">
+        <span class="mono label">03 — Type in Action</span>
+        <h2 class="section-title ff split">Type in Action</h2>
+        <p class="section-lede">Forest Funk off the leash: posters, loops and loud headlines.</p>
+      </div>
+
+      <div class="posters">
+        <article class="poster p-groovy" data-reveal>
+          <span class="mono poster-tag">No. 1 — Wave</span>
+          <p class="ff wave" data-wave>Groovy</p>
+          <span class="mono poster-cap">Letters riding a sine wave</span>
+        </article>
+
+        <article class="poster p-mush" data-reveal>
+          <span class="mono poster-tag">No. 2 — Repeat</span>
+          <p class="ff repeat">MMMMM</p>
+          <p class="ff repeat-sub">mushrooms</p>
+        </article>
+
+        <article class="poster p-stack" data-reveal>
+          <span class="mono poster-tag">No. 3 — Stack</span>
+          <div class="stack ff">
+            <span>Funk</span><span>Funk</span><span class="solid">Funk</span><span>Funk</span><span>Funk</span>
+          </div>
+        </article>
+
+        <article class="poster p-circle" data-reveal>
+          <span class="mono poster-tag">No. 4 — Orbit</span>
+          <div class="orbit">
+            <svg viewBox="0 0 300 300" class="orbit-ring" aria-hidden="true">
+              <defs><path id="circ" d="M150,150 m-112,0 a112,112 0 1,1 224,0 a112,112 0 1,1 -224,0"/></defs>
+              <text class="ff"><textPath href="#circ" textLength="700" lengthAdjust="spacing">forest funk forest funk forest funk </textPath></text>
+            </svg>
+            <span class="orbit-core ff">f</span>
+          </div>
+        </article>
+
+        <article class="poster p-head" data-reveal>
+          <span class="mono poster-tag">No. 5 — Headline</span>
+          <p class="ff headline">Wild things grow slowly</p>
+          <span class="mono poster-cap">Display size, 120 pt</span>
+        </article>
+
+        <article class="poster p-q" data-reveal>
+          <span class="mono poster-tag">No. 6 — Detail</span>
+          <span class="ff giant-q">Q</span>
+          <span class="mono poster-cap">The tail that wags the letter</span>
+        </article>
+      </div>
+
+      <!-- scroll-velocity marquees -->
+      <div class="vmarquee" aria-hidden="true">
+        <div class="vrow" data-dir="-1"><div class="vtrack ff"></div></div>
+        <div class="vrow outline" data-dir="1"><div class="vtrack ff"></div></div>
+        <div class="vrow accent" data-dir="-1"><div class="vtrack ff"></div></div>
+      </div>
+
+      <!-- scroll stretch word -->
+      <div class="stretch-wrap">
+        <p class="ff stretch" id="stretch" aria-label="Wobble">Wobble</p>
+        <span class="mono stretch-cap">Scroll to squish</span>
+      </div>
+    </section>
+
+    <!-- ============ 5. TYPE PLAYGROUND ============ -->
+    <section class="section playground" id="playground">
+      <div class="section-head">
+        <span class="mono label">04 — Type Playground</span>
+        <h2 class="section-title ff split">Playground</h2>
+        <p class="section-lede">Type anything. This tester uses the real Forest Funk font file, built directly from the original vector lettering.</p>
+      </div>
+
+      <div class="pg">
+        <div class="pg-controls">
+          <label class="ctrl">
+            <span class="mono">Size <output id="o-size">120</output>px</span>
+            <input type="range" id="r-size" min="24" max="280" value="120">
+          </label>
+          <label class="ctrl">
+            <span class="mono">Spacing <output id="o-track">0</output></span>
+            <input type="range" id="r-track" min="-8" max="30" value="0">
+          </label>
+          <label class="ctrl">
+            <span class="mono">Line height <output id="o-lead">1.1</output></span>
+            <input type="range" id="r-lead" min="8" max="20" value="11">
+          </label>
+
+          <div class="ctrl">
+            <span class="mono">Case</span>
+            <div class="seg" id="seg-case">
+              <button class="is-active" data-v="none">Aa</button>
+              <button data-v="uppercase">AA</button>
+              <button data-v="lowercase">aa</button>
+            </div>
+          </div>
+
+          <div class="ctrl">
+            <span class="mono">Colour</span>
+            <div class="swatches" id="swatches">
+              <button class="sw is-active" style="--a:#F2EBDD;--b:#15120F" data-bg="#F2EBDD" data-fg="#15120F" aria-label="Paper and ink"></button>
+              <button class="sw" style="--a:#15120F;--b:#F2EBDD" data-bg="#15120F" data-fg="#F2EBDD" aria-label="Ink and paper"></button>
+              <button class="sw" style="--a:#2E4A2B;--b:#D7F04A" data-bg="#2E4A2B" data-fg="#D7F04A" aria-label="Moss and lime"></button>
+              <button class="sw" style="--a:#F4A7C3;--b:#15120F" data-bg="#F4A7C3" data-fg="#15120F" aria-label="Pink and ink"></button>
+              <button class="sw" style="--a:#F0532A;--b:#F2EBDD" data-bg="#F0532A" data-fg="#F2EBDD" aria-label="Tomato and paper"></button>
+              <button class="sw" style="--a:#D7F04A;--b:#2E4A2B" data-bg="#D7F04A" data-fg="#2E4A2B" aria-label="Lime and moss"></button>
+            </div>
+          </div>
+
+          <div class="ctrl">
+            <span class="mono">Motion</span>
+            <button class="toggle" id="t-wiggle" aria-pressed="false"><span class="knob"></span><span class="toggle-label">Wiggle</span></button>
+          </div>
+
+          <div class="ctrl">
+            <span class="mono">Try</span>
+            <div class="presets">
+              <button data-text="Forest Funk">Forest Funk</button>
+              <button data-text="Groovy Moss">Groovy Moss</button>
+              <button data-text="The quick brown fox jumps over the lazy dog">Pangram</button>
+              <button data-text="ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz">Alphabet</button>
+              <button data-text="Wow! Is it 100% funky? Yes: (very).">Punctuation</button>
+              <button data-text="0123456789 $ € ¥ &amp; @ + = %">Figures</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pg-stage" id="pg-stage">
+          <div class="pg-text ff" id="pg-text" contenteditable="true" spellcheck="false" aria-label="Type to test Forest Funk">Type something funky</div>
+          <p class="pg-note mono">Forest Funk includes A–Z, a–z, 0–9, punctuation and currency signs. Characters outside the set (such as apostrophes) fall back to a standard font.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 6. ABOUT ============ -->
+    <section class="section about" id="about">
+      <div class="section-head">
+        <span class="mono label">05 — About</span>
+        <h2 class="section-title ff split">About</h2>
+      </div>
+
+      <div class="about-grid">
+        <p class="about-quote ff">Grown not drawn</p>
+
+        <div class="about-copy">
+          <!-- ✏️ EDIT: personality & creative direction -->
+          <p class="about-lead">
+            Forest Funk is a display typeface about letting letters loosen up. Its strokes swell and pinch like
+            something poured rather than built, with bulbous terminals that look like they might drip, sprout or bounce.
+          </p>
+          <p>
+            The direction pulls from 1960s and 70s psychedelic lettering, record sleeves and hand-painted signage,
+            then pushes it somewhere more organic: roots, mushrooms, moss and slow-moving water. No two letters
+            follow quite the same rules, and that irregularity is the point. It is made for posters, packaging,
+            headlines and anywhere a word needs a personality.
+          </p>
+        </div>
+      </div>
+
+      <!-- ✏️ EDIT: your design process — change the titles and text of each step -->
+      <div class="process">
+        <article class="step" data-reveal>
+          <span class="step-n ff">a</span>
+          <h3>Sketch</h3>
+          <p>Loose pencil studies to find the rhythm: how fat the strokes could get, and how far each letter could bend before it stopped reading.</p>
+        </article>
+        <article class="step" data-reveal>
+          <span class="step-n ff">b</span>
+          <h3>Shape</h3>
+          <p>Choosing the key letters (a, n, o and the capitals A, O and S) to set the rules for weight, curves and those signature round terminals.</p>
+        </article>
+        <article class="step" data-reveal>
+          <span class="step-n ff">c</span>
+          <h3>Vectorize</h3>
+          <p>Redrawing every glyph in Adobe Illustrator, smoothing curves point by point while keeping the hand-made wobble alive.</p>
+        </article>
+        <article class="step" data-reveal>
+          <span class="step-n ff">d</span>
+          <h3>Refine</h3>
+          <p>Testing letters side by side in words, adjusting widths and balancing the uppercase against the lowercase until the family felt like one voice.</p>
+        </article>
+      </div>
+
+      <dl class="specs">
+        <div><dt class="mono">Family</dt><dd>Forest Funk</dd></div>
+        <div><dt class="mono">Classification</dt><dd>Display, organic</dd></div>
+        <div><dt class="mono">Character set</dt><dd>A–Z, a–z, 0–9, punctuation &amp; currency (85 glyphs)</dd></div>
+        <div><dt class="mono">Best used</dt><dd>Large sizes, posters, headlines</dd></div>
+        <div><dt class="mono">Designer</dt><dd>Samantha Beauregard</dd></div>
+        <div><dt class="mono">Year</dt><dd>2026</dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <p class="footer-word ff" id="footer-word" data-text="forest funk">forest funk</p>
+    <div class="footer-row mono">
+      <span>Forest Funk — designed by Samantha Beauregard, 2026</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="script.js?v=2"></script>
+</body>
+</html>
